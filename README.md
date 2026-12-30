@@ -4,40 +4,40 @@
 
 # MangaPeak
 
-موقع يترجم فصول المانجا والمانهوا داخل الصفحة نفسها: يمسح النص الأصلي من الفقاعة، ويكتب الترجمة مكانه، ويترك الرسم كما هو.
+عملت MangaPeak لأترجم فصول المانجا والمانهوا داخل الصفحة نفسها: يمسح النص الأصلي من الفقاعة، ويكتب الترجمة مكانه، ويترك الرسم كما هو.
 
 [Read it in English](#english)
 
 ## الفكرة
 
-من يريد قراءة فصل غير مترجم أمامه عادةً طريقان: ترجمة تظهر بجانب الصفحة وتقطع عليه القراءة، أو ساعات على برنامج صور لمسح كل فقاعة وكتابتها من جديد.
+أردت أن أقرأ الفصل بلغتي وعيني على الصفحة، بدون ترجمة مكتوبة على الجانب، وبدون ساعات على برنامج صور لمسح كل فقاعة وكتابتها من جديد.
 
-MangaPeak يجمع الخطوات كلها في مكان واحد. ترفع الفصل، وتراجع النصوص التي وجدها الموقع، ثم تحصل على الصفحات نفسها بلغتك، جاهزة للقراءة أو للتعديل.
+لذلك جمعت الخطوات كلها في موقع واحد. ترفع الفصل، وتراجع النصوص التي وجدها، ثم تأخذ الصفحات نفسها بلغتك، جاهزة للقراءة أو للتعديل.
 
-يترجم بين خمس لغات في كل الاتجاهات: العربية والإنجليزية واليابانية والصينية والكورية. والعربية هي نقطة البداية فيه، لا إضافة جاءت في النهاية.
+العربية عندي أولاً، والموقع يترجم بين خمس لغات في كل الاتجاهات: العربية والإنجليزية واليابانية والصينية والكورية.
 
 ## رحلة الصفحة
 
 <p><img src="images/steps.png" alt="أربع حالات للصفحة نفسها: الأصل، ثم إيجاد النص، ثم مسح الحروف، ثم كتابة الترجمة"></p>
 
-| الخطوة | ما يحدث فيها |
+| الخطوة | ماذا يحدث |
 | --- | --- |
-| **إيجاد النص** | يبحث الموقع في الصفحة كلها عن الفقاعات وصناديق السرد والمؤثرات الصوتية، ويضع حول كل نص مربعاً مرقّماً. |
-| **القراءة** | يقرأ ما في كل مربع بقارئ يناسب لغته. |
-| **المراجعة** | يعرض ما وجده قبل أن يغيّر أي شيء. يستطيع المستخدم أن يصحح النص، أو يحذف مربعاً، أو يرسم مربعاً حول نص لم يُكتشف. |
-| **التنظيف** | يميّز حبر الحروف من خطوط الرسم، ويمسح الحروف وحدها. |
-| **الترجمة** | يترجم النصوص مع المحافظة على أسماء الشخصيات كما اختارها المستخدم. |
-| **الكتابة** | يكتب الترجمة في مكان النص الأصلي وبحجمه ولونه، ولا يصغّرها إلا إذا ضاق المكان. |
+| **إيجاد النص** | يبحث الموقع في الصفحة كلها عن الفقاعات وصناديق السرد والمؤثرات الصوتية، ويضع مربعاً مرقّماً حول كل نص. |
+| **القراءة** | يقرأ كل مربع بقارئ يناسب لغته. |
+| **المراجعة** | يعرض لك ما وجده قبل أن يغيّر أي شيء. تصحح النص، أو تحذف مربعاً، أو ترسم مربعاً حول نص فاته. |
+| **التنظيف** | يفرّق بين حبر الحروف وخطوط الرسم، ويمسح الحروف وحدها. |
+| **الترجمة** | يترجم النصوص، ويُبقي أسماء الشخصيات كما اخترتها. |
+| **الكتابة** | يكتب الترجمة في مكان النص الأصلي وبحجمه ولونه، ويصغّرها فقط إذا ضاق المكان. |
 
-## كيف بُني
+## كيف بنيته
 
-**الرسم لا يُمس.** تبقى الصفحة الأصلية كما هي، والتنظيف طبقة شفافة فوقها. أما النص المكتوب فوق الرسم مباشرة فيتركه الموقع ويضع عليه علامة، والقرار للمستخدم.
+**الرسم أولاً.** نص بلا ترجمة أهون عندي من رسم خرّبه المسح. لذلك تبقى الصفحة الأصلية كما هي، ويأتي التنظيف طبقة شفافة فوقها. وإذا كان النص مكتوباً فوق الرسم مباشرة، يتركه الموقع ويضع عليه علامة، وأنت تقرر.
 
-**الذكاء الاصطناعي ليس أول من يُسأل.** يبحث الموقع أولاً في الترجمات التي حفظها المستخدم، ثم في قاموس بخمس لغات، ثم في قواعد للجمل الشائعة. وما بقي يذهب إلى الذكاء الاصطناعي نصاً فقط، فلا تُرسل الصور إلى أي خدمة ترجمة.
+**الترجمة على مراحل.** يبحث الموقع أولاً في الترجمات التي حفظتها أنت، ثم في قاموسه بخمس لغات، ثم في قواعد للجمل الشائعة. وما لا يجده يرسله إلى الذكاء الاصطناعي نصاً فقط، ولا يرسل الصور إلى أي خدمة ترجمة.
 
-**العمل الثقيل داخل المتصفح.** إيجاد النص وقراءته ومسحه تتم على جهاز المستخدم، بشبكات صغيرة مفتوحة المصدر تعمل في الخلفية، فلا تتجمد الصفحة أثناء العمل.
+**العمل الثقيل في المتصفح.** إيجاد النص وقراءته ومسحه تتم على جهازك، بشبكات صغيرة مفتوحة المصدر تعمل في الخلفية، فلا تتجمد الصفحة أثناء العمل.
 
-**العربية لها عناية خاصة.** الحروف العربية تتصل ويتغير شكلها، لذلك يُقاس السطر ويُرسم كاملاً لا حرفاً حرفاً، من اليمين إلى اليسار، وبأسطر متوازنة داخل الفقاعة.
+**العربية احتاجت شغلاً خاصاً.** حروفها تتصل ويتغير شكلها، فجعلت الموقع يقيس السطر ويرسمه كاملاً من اليمين إلى اليسار، ويوازن الأسطر داخل الفقاعة.
 
 ## ماذا فيه أيضاً
 
@@ -51,11 +51,11 @@ MangaPeak يجمع الخطوات كلها في مكان واحد. ترفع ال
 
 ## التقنيات
 
-HTML وCSS وJavaScript بلا إطار عمل، وCanvas للرسم والكتابة، وWebAssembly وWeb Workers لتشغيل الشبكات داخل المتصفح، وNode.js لأدوات المشروع.
+استعملت HTML وCSS وJavaScript بلا إطار عمل، وCanvas للرسم والكتابة، وWebAssembly وWeb Workers لتشغيل الشبكات داخل المتصفح، وNode.js لأدوات المشروع.
 
 ## عن هذا المستودع
 
-هذا شرح للفكرة فقط. المشروع شخصي وما زال قيد التطوير، والكود غير منشور هنا.
+أشرح هنا فكرة المشروع فقط. هو مشروع شخصي وما زلت أطوّره، والكود غير منشور.
 
 الرسوم في هذه الصفحة توضيحية. جميع الحقوق محفوظة.
 
@@ -65,36 +65,36 @@ HTML وCSS وJavaScript بلا إطار عمل، وCanvas للرسم والكت�
 
 ## English
 
-MangaPeak is a website that translates manga and manhwa chapters inside the page itself. It removes the original text from the bubble, writes the translation in its place, and leaves the drawing as it was.
+I built MangaPeak to translate manga and manhwa chapters inside the page itself. It removes the original text from the bubble, writes the translation in its place, and leaves the drawing as it was.
 
 ### The idea
 
-Reading an untranslated chapter usually leaves two choices: a translation shown next to the page, which breaks the reading, or hours in an image editor, clearing and lettering every bubble by hand.
+I wanted to read a chapter in my own language with my eyes on the page, without a translation sitting beside it, and without hours in an image editor clearing and lettering every bubble.
 
-MangaPeak puts all of those steps in one place. You upload a chapter, check the text it found, and get the same pages back in your language, ready to read or edit.
+So I put all the steps into one website. You upload a chapter, check the text it found, and get the same pages back in your language, ready to read or edit.
 
-It works between five languages in every direction: Arabic, English, Japanese, Chinese and Korean. Arabic was the starting point, not something added at the end.
+Arabic comes first for me, and the site works between five languages in every direction: Arabic, English, Japanese, Chinese and Korean.
 
 ### The journey of a page
 
 | Step | What happens |
 | --- | --- |
-| **Find** | Searches the whole page for bubbles, narration boxes and sound effects, and puts a numbered box around each text. |
-| **Read** | Reads every box with a reader suited to its language. |
-| **Review** | Shows what it found before changing anything. The user can correct a text, delete a box, or draw one around a text that was missed. |
-| **Clean** | Tells the ink of the letters apart from the lines of the drawing, and removes only the letters. |
-| **Translate** | Translates the text and keeps character names the way the user chose them. |
-| **Letter** | Writes the translation where the original was, in its size and colour, and shrinks it only when space runs out. |
+| **Find** | The site searches the whole page for bubbles, narration boxes and sound effects, and puts a numbered box around each text. |
+| **Read** | It reads every box with a reader suited to its language. |
+| **Review** | It shows you what it found before changing anything. You can correct a text, delete a box, or draw one around a text it missed. |
+| **Clean** | It tells the ink of the letters apart from the lines of the drawing, and removes only the letters. |
+| **Translate** | It translates the text and keeps character names the way you chose them. |
+| **Letter** | It writes the translation where the original was, in its size and colour, and shrinks it only when space runs out. |
 
-### How it is built
+### How I built it
 
-**The drawing is never touched.** The original page stays as it is, and the cleaning is a transparent layer on top. Text that sits directly on the drawing is left alone and marked, and the user decides.
+**The drawing comes first.** I would rather leave a text untranslated than ruin a drawing. So the original page stays as it is, and the cleaning is a transparent layer on top. When text sits directly on the drawing, the site leaves it, marks it, and lets you decide.
 
-**AI is not the first one asked.** The site looks in the user's own saved translations first, then in a five-language dictionary, then in rules for common phrases. What is left goes to the AI as text only, so no image is ever sent to a translation service.
+**Translation goes in stages.** The site looks in your own saved translations first, then in its five-language dictionary, then in rules for common phrases. What it cannot find there goes to an AI as text only, and no image is sent to a translation service.
 
-**The heavy work runs in the browser.** Finding, reading and removing text happen on the user's device, with small open-source networks working in the background, so the page stays responsive.
+**The heavy work runs in the browser.** Finding, reading and removing text happen on your device, with small open-source networks working in the background, so the page stays responsive.
 
-**Arabic gets its own treatment.** Arabic letters join and change shape, so a line is measured and drawn as a whole, never letter by letter, from right to left and balanced inside the bubble.
+**Arabic needed its own work.** Its letters join and change shape, so I made the site measure and draw each line as a whole, from right to left, and balance the lines inside the bubble.
 
 ### Also inside
 
@@ -102,10 +102,10 @@ An editor with 28 fonts, a reader that scrolls from chapter to chapter, a dictio
 
 ### Built with
 
-HTML, CSS and JavaScript without a framework, Canvas for drawing and lettering, WebAssembly and Web Workers to run the networks in the browser, and Node.js for the project's tools.
+I used HTML, CSS and JavaScript without a framework, Canvas for drawing and lettering, WebAssembly and Web Workers to run the networks in the browser, and Node.js for the project's tools.
 
 ### About this repository
 
-This is an explanation of the idea only. MangaPeak is a personal project that is still in development, and its code is not published here.
+I only explain the idea here. MangaPeak is a personal project that I am still working on, and its code is not published.
 
 The pictures on this page are illustrations. All rights reserved.
