@@ -1,0 +1,7 @@
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options nosniff
+  <FilesMatch "\.(css|js|png|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
