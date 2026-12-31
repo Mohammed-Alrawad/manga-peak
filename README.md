@@ -6,58 +6,93 @@
 
 عملت MangaPeak لأترجم فصول المانجا والمانهوا داخل الصفحة نفسها: يمسح النص الأصلي من الفقاعة، ويكتب الترجمة مكانه، ويترك الرسم كما هو.
 
+هذه نسخة PHP من المشروع، بلا إطار عمل وبلا Composer. تترجم بين خمس لغات في كل الاتجاهات: العربية والإنجليزية واليابانية والصينية والكورية.
+
 [Read it in English](#english)
 
-## الفكرة
+## جرّبه على جهازك
 
-أردت أن أقرأ الفصل بلغتي وعيني على الصفحة، بدون ترجمة مكتوبة على الجانب، وبدون ساعات على برنامج صور لمسح كل فقاعة وكتابتها من جديد.
+تحتاج PHP 8.1 أو أحدث، مع الإضافات `mbstring` و`intl` و`pdo_sqlite`. نزّل المشروع، وافتح سطر الأوامر في مجلده، واكتب:
 
-لذلك جمعت الخطوات كلها في موقع واحد. ترفع الفصل، وتراجع النصوص التي وجدها، ثم تأخذ الصفحات نفسها بلغتك، جاهزة للقراءة أو للتعديل.
+```
+php -S localhost:8000 -t public
+```
 
-العربية عندي أولاً، والموقع يترجم بين خمس لغات في كل الاتجاهات: العربية والإنجليزية واليابانية والصينية والكورية.
+ثم افتح `http://localhost:8000`، واختر «ترجم فصلاً»، ثم «جرّب بصفحة جاهزة».
+
+في المرة الأولى ينزّل المتصفح القارئ (35 م.ب). وإذا لم يكن فيه مترجم خاص به، ينزّل واحداً أيضاً (من 30 إلى 80 م.ب حسب اللغة). بعدها يبقى كل شيء على جهازك.
+
+إذا كنت تستعمل XAMPP وظهرت لك رسالة عن `intl`، فافتح ملف `php.ini` واحذف الفاصلة المنقوطة من أول السطر `;extension=intl`.
 
 ## رحلة الصفحة
 
 <p><img src="images/steps.png" alt="أربع حالات للصفحة نفسها: الأصل، ثم إيجاد النص، ثم مسح الحروف، ثم كتابة الترجمة"></p>
 
-| الخطوة | ماذا يحدث |
+| الخطوة | ماذا يحدث | أين |
+| --- | --- | --- |
+| **القراءة** | شبكتان صغيرتان تجدان أسطر النص في الصفحة وتقرآنها. | المتصفح |
+| **المراجعة** | ترى كل نص في مربع مرقّم. تصحّحه، أو تغيّر حجم مربعه، أو ترسم مربعاً حول نص فات الموقع. | المتصفح |
+| **الترجمة** | يبحث الموقع في أسمائك وجملك المحفوظة، ثم في قاموسه، ثم يركّب الجمل القصيرة بالقواعد. | PHP |
+| **ما بقي** | يترجمه الذكاء الاصطناعي إذا ضبطته، وإلا فمترجم صغير داخل المتصفح. | PHP أو المتصفح |
+| **المسح والكتابة** | يفرّق بين حبر الحروف وخطوط الرسم، ويمسح الحروف وحدها، ثم يكتب الترجمة مكانها. | المتصفح |
+
+<p><img src="images/desk.png" alt="شاشة المراجعة: الصفحة ونصوصها في مربعات مرقّمة، وبجانبها كل نص مع ترجمته"></p>
+
+## ما كتبته بـPHP
+
+| الملف في `src` | عمله |
 | --- | --- |
-| **إيجاد النص** | يبحث الموقع في الصفحة كلها عن الفقاعات وصناديق السرد والمؤثرات الصوتية، ويضع مربعاً مرقّماً حول كل نص. |
-| **القراءة** | يقرأ كل مربع بقارئ يناسب لغته. |
-| **المراجعة** | يعرض لك ما وجده قبل أن يغيّر أي شيء. تصحح النص، أو تحذف مربعاً، أو ترسم مربعاً حول نص فاته. |
-| **التنظيف** | يفرّق بين حبر الحروف وخطوط الرسم، ويمسح الحروف وحدها. |
-| **الترجمة** | يترجم النصوص، ويُبقي أسماء الشخصيات كما اخترتها. |
-| **الكتابة** | يكتب الترجمة في مكان النص الأصلي وبحجمه ولونه، ويصغّرها فقط إذا ضاق المكان. |
+| `Translator.php` | يقرر من يجيب عن كل سطر، وبأي ترتيب. |
+| `Dictionary.php` و`Words.php` | يبحثان في القاموس: جمل كاملة وكلمات ومؤثرات صوتية بخمس لغات. |
+| `Composer.php` و`Rules.php` | يركّبان الجمل من أجزائها، مثل `W-wait!` و`Run, captain!` و`三日後`. |
+| `Names.php` | يُبقي اسم الشخصية كما اخترته، حتى لو كتبه المترجم بطريقة أخرى. |
+| `Spelling.php` | يكتب الاسم الأجنبي بحروف عربية كما يُلفظ. |
+| `Memory.php` | يعيد استعمال الجمل التي صحّحتها أنت. |
+| `Ai.php` | يسأل الذكاء الاصطناعي، ولا يقبل جواباً مكتوباً بلغة غير المطلوبة. |
+| `Store.php` | يحفظ الأسماء والجمل في SQLite. |
+| `Http.php` و`Api.php` | يستقبلان الطلبات ويفحصانها. |
 
-## كيف بنيته
+كل ما يلمس الصورة بقي بـJavaScript في `public/js`، لأنه يعمل على جهازك أنت. لذلك لا تُرفع صفحاتك إلى أي خادم.
 
-**الرسم أولاً.** نص بلا ترجمة أهون عندي من رسم خرّبه المسح. لذلك تبقى الصفحة الأصلية كما هي، ويأتي التنظيف طبقة شفافة فوقها. وإذا كان النص مكتوباً فوق الرسم مباشرة، يتركه الموقع ويضع عليه علامة، وأنت تقرر.
+## الذكاء الاصطناعي اختياري
 
-**الترجمة على مراحل.** يبحث الموقع أولاً في الترجمات التي حفظتها أنت، ثم في قاموسه بخمس لغات، ثم في قواعد للجمل الشائعة. وما لا يجده يرسله إلى الذكاء الاصطناعي نصاً فقط، ولا يرسل الصور إلى أي خدمة ترجمة.
+يعمل الموقع بدون أي مفتاح. إذا أردت ترجمة أفضل، فانسخ `config.example.php` إلى `config.php` واكتب فيه عنوان الخدمة واسم النموذج والمفتاح. لا يدخل هذا الملف إلى المستودع.
 
-**العمل الثقيل في المتصفح.** إيجاد النص وقراءته ومسحه تتم على جهازك، بشبكات صغيرة مفتوحة المصدر تعمل في الخلفية، فلا تتجمد الصفحة أثناء العمل.
+## الخصوصية والحماية
 
-**العربية احتاجت شغلاً خاصاً.** حروفها تتصل ويتغير شكلها، فجعلت الموقع يقيس السطر ويرسمه كاملاً من اليمين إلى اليسار، ويوازن الأسطر داخل الفقاعة.
+- تبقى الصور في متصفحك. النصوص وحدها تذهب إلى PHP.
+- لا حسابات. يعرف الموقع القارئ برقم عشوائي في الكوكي، ولا يحفظ إلا بصمة هذا الرقم.
+- كل نموذج يحفظ شيئاً يحمل رمزاً يثبت أنه جاء من صفحات الموقع نفسه.
+- يمر كل نص يكتبه القارئ بـ`htmlspecialchars` قبل عرضه، ولا يدخل إلى قاعدة البيانات إلا عبر استعلام مجهّز مسبقاً (prepared statement).
+- تحدد ترويسة CSP من أين يُسمح بتحميل الملفات، وتُفحص بصمة كل محرك قبل تشغيله.
+- الإعدادات وقاعدة البيانات خارج مجلد `public`، فلا يصل إليها المتصفح.
 
-## ماذا فيه أيضاً
+## الاختبارات
 
-| الجزء | ما يقدمه |
-| --- | --- |
-| **محرر** | 28 خطاً، وألوان وحدود وفقاعات، مع حفظ تلقائي. |
-| **قارئ** | من فصل إلى فصل بالتمرير، أو صفحة بصفحة. |
-| **قاموس أسماء** | يبقى اسم الشخصية نفسه في كل الفصول. |
-| **ذاكرة ترجمة** | تتعلم من فصل موجود بلغتين، وتعيد استعمال الجمل نفسها. |
-| **مكتبة خاصة** | لا يرى فصولك أي مستخدم آخر، وتستطيع تصدير الفصل ملف ZIP. |
+```
+php tests/run.php
+```
 
-## التقنيات
+النسخة الأولى من MangaPeak مكتوبة بـJavaScript. في الاختبارات 151 سطراً بخمس لغات مع ترجمتها في تلك النسخة، وعلى نسخة PHP أن تترجمها بالكلمات نفسها.
 
-استعملت HTML وCSS وJavaScript بلا إطار عمل، وCanvas للرسم والكتابة، وWebAssembly وWeb Workers لتشغيل الشبكات داخل المتصفح، وNode.js لأدوات المشروع.
+## حدوده
 
-## عن هذا المستودع
+لا يعرف القاموس كل جملة، والمترجم الصغير يخطئ أحياناً. لذلك تستطيع تصحيح أي ترجمة، ويتذكرها الموقع في الفصل القادم. وإذا كان النص مكتوباً فوق الرسم مباشرة، يضع الموقع عليه علامة ولا يمسحه، وأنت تقرر.
 
-أشرح هنا فكرة المشروع فقط. هو مشروع شخصي وما زلت أطوّره، والكود غير منشور.
+## ما استعنت به
 
-الرسوم في هذه الصفحة توضيحية. جميع الحقوق محفوظة.
+| المشروع | عمله هنا | الرخصة |
+| --- | --- | --- |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | يشغّل الشبكات داخل المتصفح | MIT |
+| [PP-OCR](https://github.com/PaddlePaddle/PaddleOCR) و[نسخته للمانجا](https://huggingface.co/fumetodev/PP-OCRv6_small_rec_manga_ONNX) | يجد النص ويقرؤه | Apache-2.0 |
+| [Bergamot](https://github.com/browsermt/bergamot-translator) و[نماذج ترجمة Firefox](https://github.com/mozilla/firefox-translations-models) | المترجم الصغير داخل المتصفح | MPL-2.0 |
+| [PDF.js](https://github.com/mozilla/pdf.js) | يفتح ملفات PDF | Apache-2.0 |
+
+الخطوط من Google Fonts. لا يحتوي المستودع على أي ملف من هذه المشاريع، بل ينزّلها المتصفح من مصدرها.
+
+## الحقوق
+
+هذا مشروع شخصي وما زلت أطوّره. الرسوم في هذه الصفحة توضيحية. جميع الحقوق محفوظة.
 
 </div>
 
@@ -67,45 +102,75 @@
 
 I built MangaPeak to translate manga and manhwa chapters inside the page itself. It removes the original text from the bubble, writes the translation in its place, and leaves the drawing as it was.
 
-### The idea
+This is the PHP version of the project, without a framework and without Composer. It translates between five languages in every direction: Arabic, English, Japanese, Chinese and Korean.
 
-I wanted to read a chapter in my own language with my eyes on the page, without a translation sitting beside it, and without hours in an image editor clearing and lettering every bubble.
+### Try it
 
-So I put all the steps into one website. You upload a chapter, check the text it found, and get the same pages back in your language, ready to read or edit.
+You need PHP 8.1 or newer with the extensions `mbstring`, `intl` and `pdo_sqlite`. Download the project, open a terminal in its folder and run:
 
-Arabic comes first for me, and the site works between five languages in every direction: Arabic, English, Japanese, Chinese and Korean.
+```
+php -S localhost:8000 -t public
+```
+
+Then open `http://localhost:8000`, choose “Translate a chapter” and then “Try it with a sample page”.
+
+The first time, the browser downloads the reader (35 MB). If it has no translator of its own, it downloads one as well (30 to 80 MB, depending on the language). After that everything stays on your device.
+
+If you use XAMPP and see a message about `intl`, open `php.ini` and remove the semicolon in front of `;extension=intl`.
 
 ### The journey of a page
 
-| Step | What happens |
+| Step | What happens | Where |
+| --- | --- | --- |
+| **Read** | Two small networks find the lines of text on the page and read them. | Browser |
+| **Check** | You see every text in a numbered box. You can correct it, resize its box, or draw a box around a text that was missed. | Browser |
+| **Translate** | The site looks in your own names and saved lines, then in its dictionary, and puts short lines together with rules. | PHP |
+| **What is left** | It goes to an AI if you have set one up, and otherwise to a small translator inside the browser. | PHP or browser |
+| **Clean and letter** | The site tells the ink of the letters from the lines of the drawing, removes only the letters, and writes the translation in their place. | Browser |
+
+### What I wrote in PHP
+
+| File in `src` | What it does |
 | --- | --- |
-| **Find** | The site searches the whole page for bubbles, narration boxes and sound effects, and puts a numbered box around each text. |
-| **Read** | It reads every box with a reader suited to its language. |
-| **Review** | It shows you what it found before changing anything. You can correct a text, delete a box, or draw one around a text it missed. |
-| **Clean** | It tells the ink of the letters apart from the lines of the drawing, and removes only the letters. |
-| **Translate** | It translates the text and keeps character names the way you chose them. |
-| **Letter** | It writes the translation where the original was, in its size and colour, and shrinks it only when space runs out. |
+| `Translator.php` | Decides who answers for a line, and in which order. |
+| `Dictionary.php`, `Words.php` | Search the dictionary: whole lines, words and sound effects in five languages. |
+| `Composer.php`, `Rules.php` | Put lines together from their parts, like `W-wait!`, `Run, captain!` and `三日後`. |
+| `Names.php` | Keeps the name of a character the way you chose it, even when the translator spells it in another way. |
+| `Spelling.php` | Writes a foreign name in Arabic letters, by its sound. |
+| `Memory.php` | Uses the lines again that you have corrected. |
+| `Ai.php` | Asks the AI, and refuses an answer that is not in the right language. |
+| `Store.php` | Keeps names and lines in SQLite. |
+| `Http.php`, `Api.php` | Receive requests and check them. |
 
-### How I built it
+Everything that touches the picture is still JavaScript, in `public/js`, because it runs on your own device. That is why your pages are never uploaded to a server.
 
-**The drawing comes first.** I would rather leave a text untranslated than ruin a drawing. So the original page stays as it is, and the cleaning is a transparent layer on top. When text sits directly on the drawing, the site leaves it, marks it, and lets you decide.
+### The AI is optional
 
-**Translation goes in stages.** The site looks in your own saved translations first, then in its five-language dictionary, then in rules for common phrases. What it cannot find there goes to an AI as text only, and no image is sent to a translation service.
+The site works without any key. For better translations, copy `config.example.php` to `config.php` and fill in the address of the service, the name of the model and the key. That file stays out of the repository.
 
-**The heavy work runs in the browser.** Finding, reading and removing text happen on your device, with small open-source networks working in the background, so the page stays responsive.
+### Privacy and security
 
-**Arabic needed its own work.** Its letters join and change shape, so I made the site measure and draw each line as a whole, from right to left, and balance the lines inside the bubble.
+- Pictures stay in your browser. Only the texts go to PHP.
+- There are no accounts. The site knows a reader by a random number in a cookie, and stores only the hash of that number.
+- Every form that saves something carries a token that proves it came from the site's own pages.
+- Whatever a reader types goes through `htmlspecialchars` before it is shown, and reaches the database only in prepared statements.
+- A CSP header says where files may be loaded from, and the hash of every engine is checked before it runs.
+- The settings and the database are outside of `public`, so a browser cannot reach them.
 
-### Also inside
+### Tests
 
-An editor with 28 fonts, a reader that scrolls from chapter to chapter, a dictionary for character names, a translation memory that can learn from a chapter that exists in two languages, a private library, and ZIP export.
+```
+php tests/run.php
+```
 
-### Built with
+The first version of MangaPeak is written in JavaScript. The tests hold 151 lines in five languages with the translations of that version, and the PHP version has to give the same words.
 
-I used HTML, CSS and JavaScript without a framework, Canvas for drawing and lettering, WebAssembly and Web Workers to run the networks in the browser, and Node.js for the project's tools.
+### Limits
 
-### About this repository
+The dictionary does not know every line, and the small translator makes mistakes. So you can correct any translation, and the site remembers it for the next chapter. When text sits directly on the drawing, the site marks it and does not erase it, and you decide.
 
-I only explain the idea here. MangaPeak is a personal project that I am still working on, and its code is not published.
+### Credits
 
-The pictures on this page are illustrations. All rights reserved.
+[ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT) runs the networks. [PP-OCR](https://github.com/PaddlePaddle/PaddleOCR) and [its manga edition](https://huggingface.co/fumetodev/PP-OCRv6_small_rec_manga_ONNX) (Apache-2.0) find and read the text. [Bergamot](https://github.com/browsermt/bergamot-translator) and the [Firefox translation models](https://github.com/mozilla/firefox-translations-models) (MPL-2.0) are the small translator. [PDF.js](https://github.com/mozilla/pdf.js) (Apache-2.0) opens PDF files. The fonts come from Google Fonts. The repository contains none of these files: the browser downloads them from their sources.
+
+MangaPeak is a personal project that I am still working on. The pictures on this page are illustrations. All rights reserved.
